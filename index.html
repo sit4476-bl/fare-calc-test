@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ແອັບຄຳນວນຄ່າໂດຍສານ</title>
+    <style>
+        body { font-family: 'Phetsarath OT', sans-serif; display: flex; justify-content: center; padding: 20px; background-color: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { text-align: center; color: #333; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
+        .result-box { margin-top: 20px; padding: 15px; background-color: #e8f5e9; border-radius: 5px; text-align: center; }
+        .price { font-size: 24px; font-weight: bold; color: #2e7d32; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>ຄຳນວນຄ່າໂດຍສານ</h2>
+    
+    <div class="input-group">
+        <label>ໄລຍະທາງ (ກິໂລແມັດ):</label>
+        <input type="number" id="distance" placeholder="ປ້ອນຕົວເລກ..." oninput="calculate()">
+    </div>
+
+    <div class="result-box">
+        <div>ລວມຄ່າໂດຍສານທັງໝົດ:</div>
+        <div class="price" id="totalPrice">0 ກີບ</div>
+    </div>
+
+    <hr>
+    <p style="font-size: 12px; color: #666;">
+        *ອີງຕາມຄ່າຄົງທີ່: ຕົ້ນທຶນລົດ (3,423), ຄ່າແຮງງານ (3,000), ນ້ຳມັນ (2,918)
+    </p>
+</div>
+
+<script>
+    function calculate() {
+        // ກຳນົດຄ່າຄົງທີ່ຕາມຮູບພາບ Excel ຂອງທ່ານ
+        const distance = document.getElementById('distance').value;
+        const vehicleCost = 3423;
+        const laborCost = 3000;
+        const fuelCost = 2918;
+
+        if (distance > 0) {
+            // ສູດຄຳນວນ: =SUM(B2:B4)*B1+(B4*B1)
+            const sumB2B4 = vehicleCost + laborCost + fuelCost;
+            const total = (sumB2B4 * distance) + (fuelCost * distance);
+
+            // ສະແດງຜົນ ແລະ Format ຕົວເລກໃຫ້ມີຈຸດຂັ້ນ
+            document.getElementById('totalPrice').innerText = total.toLocaleString() + " ກີບ";
+        } else {
+            document.getElementById('totalPrice').innerText = "0 ກີບ";
+        }
+    }
+</script>
+
+</body>
+</html>
